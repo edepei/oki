@@ -57,7 +57,7 @@ header p{margin:0;opacity:.92;font-size:17px}
 .stops li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px dashed var(--line)}
 .stops .k{width:26px;height:26px;border-radius:50%;background:var(--c);color:#fff;font:700 13px/26px inherit;text-align:center}
 .stops .k.home{border-radius:6px;background:var(--ink);color:var(--bg)}
-.stops b{font-weight:500}.stops small{display:block;color:var(--mute);font-size:14px}
+.stops b{font-weight:500}.at{color:var(--c);font-weight:700;margin-right:8px;font-variant-numeric:tabular-nums;white-space:nowrap}.stops small{display:block;color:var(--mute);font-size:14px}
 .point{margin:10px 0 0;font-size:15px;padding:10px 12px;border-radius:10px;background:light-dark(#fff3ef,#2a1c19)}
 .point strong{color:var(--accent);font-weight:700;margin-right:6px}
 .checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin:0;padding:0;list-style:none}
@@ -81,8 +81,9 @@ svg .sea{fill:var(--seaink);stroke:none;font-style:italic;letter-spacing:.1em}
 <p>세라가키를 베이스로 중부 · 북부 · 나하를 하루씩 다녀오는 동선</p>
 <div class="meta">
 <span><b>기간</b>2027년 1월 11일(월) – 15일(금)</span>
+<span style="white-space:normal"><b>항공</b>진에어 · 가는 편 LJ0705 부산 08:05 → 오키나와 10:05 · 오는 편 LJ0706 오키나와 11:05 → 부산 13:05</span>
 <span><b>숙소</b>BEB5 오키나와 세라가키 4연박</span>
-<span><b>이동</b>자동차 · 5일간 약 8시간 45분</span>
+<span><b>이동</b>자동차 · 5일간 약 8시간 50분</span>
 </div>
 </div></header>
 
@@ -100,10 +101,13 @@ svg .sea{fill:var(--seaink);stroke:none;font-style:italic;letter-spacing:.1em}
 <section class="band" style="padding-top:0"><div class="wrap">
 <h3>미리 챙길 것</h3>
 <ul class="checks">
-<li><b>보온 슈트</b><span>1월 수온이 낮아 2일차 푸른동굴 스노클링에 필수</span></li>
-<li><b>해황 확인</b><span>파도가 높으면 스노클링을 3일차 오전으로 미루기</span></li>
+<li><b>스노클링 예약 정보</b><span>참가자 전원의 신장 · 체중 · 발 사이즈 입력, 참가 연령 만 5~58세</span></li>
+<li><b>전날 공지 확인</b><span>카톡 오픈채팅 '루리 오키나와 공지사항 안내방' 입장 · 집합 장소 변경 공지, 미확인 불참은 환불 불가</span></li>
+<li><b>스노클링 준비물</b><span>수영복이나 래쉬가드 미리 착용, 미끄럽지 않은 슬리퍼, 수건(현장 500엔), 멀미약, 승선비 1인 1,000엔 카드 결제</span></li>
+<li><b>스노클링 취소 규정</b><span>7일 전까지 전액 환불, 6~3일 전 50%, 2일 전부터 불가 · 기상 취소는 100% 환불</span></li>
 <li><b>온천 입장 조건</b><span>류진노유는 문신이 있으면 입장 불가</span></li>
-<li><b>4일차 이른 출발</b><span>나하 왕복으로 운전이 가장 긴 날, 토마리 이유마치는 오전 7시 오픈</span></li>
+<li><b>4일차 일찍 마무리</b><span>나하 왕복으로 운전이 가장 긴 날, 19시 30분까지 세나가지마 출발</span></li>
+<li><b>5일차 6시 45분 출발</b><span>렌터카 반납과 셔틀에 30~40분, 국제선이라 9시까지 공항 도착</span></li>
 <li><b>슈리성</b><span>2019년 화재 이후 복원 중이라 관람 범위를 미리 확인</span></li>
 </ul>
 </div></section>
@@ -124,21 +128,21 @@ const P={
  kok:{n:'국제거리 · 마키시 시장',lat:26.2149,lng:127.6865,naha:1,lab:[6,16,'start']}
 };
 const D=[
- {c:'#ef5b3f',t:'나하에서 차탄 거쳐 온나손으로',dt:'1월 11일 (월)',area:'나하 → 중부 → 온나손',
-  s:[['oka','도착 · 차량 픽업'],['av','해 질 무렵 저녁 식사 · 산책',30],['beb','체크인',45]],
-  p:'북상하는 길목에 차탄을 들러 저녁 식사와 산책 후 체크인'},
+ {c:'#ef5b3f',t:'슈리성 들러 차탄, 온나손으로',dt:'1월 11일 (월)',area:'나하 → 중부 → 온나손',
+  s:[['oka','진에어 LJ0705 부산 출발 · 입국 심사 후 렌터카 픽업, 근처에서 점심','','10:05 도착'],['shuri','류큐 왕국의 성 · 복원 진행 상황 함께 관람',25,'13:30'],['av','해 질 무렵 저녁 식사 · 산책 (일몰 18시 전후)',35,'16:30'],['beb','체크인',45,'19:30']],
+  p:'렌터카 픽업 후 비는 오후를 활용해 슈리성 → 차탄 일몰과 저녁 → 체크인'},
  {c:'#0a9e9c',t:'온나손 바다와 만좌모',dt:'1월 12일 (화)',area:'온나손',
-  s:[['beb','출발'],['blue','스노클링 · 보온 슈트 필수',20],['beb','세탁 · 휴식',20],['man','해 질 무렵 절벽 산책',5]],
-  p:'1월 수온 대비 보온 슈트 필수, 해황이 나쁘면 3일차 오전으로 순연'},
- {c:'#d99400',t:'북부 수족관과 고우리대교',dt:'1월 13일 (수)',area:'북부 (모토부 · 나키진) → 온나손',
-  s:[['beb','출발'],['chura','고래상어 대수조 · 돌고래 쇼',60],['kouri','에메랄드빛 바다 위 드라이브',25],['beb','복귀',60]],
-  p:'수족관 관람 후 에메랄드빛 바다 위 고우리대교 드라이브'},
- {c:'#7a4fd0',t:'나하 시장, 성, 그리고 온천',dt:'1월 14일 (목)',area:'온나손 → 나하 · 세나가지마 → 온나손',
-  s:[['beb','이른 출발'],['tomari','아침 회 · 해산물',60],['shuri','류큐 왕국의 성',15],['onsen','노천탕에서 활주로 뷰 · 휴식',30],['kok','쇼핑 · 1층에서 사서 2층에서 조리 · 저녁',25],['beb','밤 복귀',60]],
-  p:'아침 수산시장 → 슈리성 → 공항 인근 온천에서 휴식 → 국제거리 저녁 후 세라가키 복귀'},
- {c:'#d6457f',t:'체크아웃하고 귀국',dt:'1월 15일 (금)',area:'온나손 → 나하',
-  s:[['beb','체크아웃'],['oka','차량 반납 · 귀국',70]],
-  p:'온천을 4일차로 옮겨 마지막 날은 공항까지 여유 있게 이동'}
+  s:[['beb','출발','','09:00'],['blue','루리 오키나와 보트 스노클링 (약 2시간) · 웻슈트 · 고프로 촬영 포함 · 승선비 1,000엔 별도',20,'09:30 집합'],['beb','점심 · 세탁 · 휴식',20,'12:30'],['man','해 질 무렵 절벽 산책 (일몰 18시 전후)',5,'17:00']],
+  p:'날씨로 동굴 진입이 막히면 인근 포인트로 변경 진행(환불 대상 아님). 투어 자체가 취소되면 100% 환불 → 3일차 오전 재예약 검토'},
+ {c:'#d99400',t:'북부 수족관과 고우리섬',dt:'1월 13일 (수)',area:'북부 (모토부 · 나키진) → 온나손',
+  s:[['beb','출발','','08:00'],['chura','고래상어 대수조 · 돌고래 쇼 · 점심',60,'09:00'],['kouri','다리 건너 고우리섬으로 · 고우리 비치에서 다리 풍경 · 하트록(티누 비치) · 섬 한 바퀴 (약 1시간)',25,'14:00'],['beb','복귀 · 휴식',60,'16:00']],
+  p:'수족관 관람 후 고우리대교를 건너 고우리섬까지. 해가 있을 때 건너야 바다색이 예뻐요'},
+ {c:'#7a4fd0',t:'나하 시장과 쇼핑, 노을 온천',dt:'1월 14일 (목)',area:'온나손 → 나하 · 세나가지마 → 온나손',
+  s:[['beb','출발','','09:00'],['tomari','해산물 브런치 (회 · 초밥)',60,'10:00'],['kok','쇼핑 · 마키시 시장은 구경과 간식 위주',10,'11:30'],['onsen','노천탕에서 해 질 녘 활주로 뷰 → 바로 옆 우미카지 테라스에서 저녁',25,'15:30'],['beb','도착 · 짐 미리 정리',70,'20:45']],
+  p:'해산물은 아침 토마리에서 한 번만, 저녁은 온천 옆 우미카지 테라스에서 노을과 함께. 다음 날 새벽 출발이라 19시 30분까지 출발'},
+ {c:'#d6457f',t:'이른 체크아웃하고 귀국',dt:'1월 15일 (금)',area:'온나손 → 나하',
+  s:[['beb','체크아웃 · 출발','','06:45'],['oka','08:00 렌터카 반납 → 셔틀 → 09:00 공항 도착 · 진에어 LJ0706 11:05 출발 (부산 13:05 도착)',70,'08:00']],
+  p:'국제선 11시 5분 출국 → 6시 45분 출발. 나하 방향 출근길 정체를 감안해 짐은 전날 밤에 정리'}
 ];
 const fmt=m=>m<60?m+'분':Math.floor(m/60)+'시간'+(m%60?' '+m%60+'분':''),tot=d=>d.s.reduce((a,x)=>a+(x[2]||0),0);
 const X=l=>(l-127.58)*895, Y=l=>(26.92-l)*1000;
@@ -191,7 +195,7 @@ function go(i){
 }
 tabs.innerHTML=`<button class="pill" type="button">전체</button>`+D.map((d,i)=>`<button class="pill" type="button">${i+1}일차</button>`).join('');
 days.innerHTML=D.map((d,i)=>{let n=0;const seen=new Set();
- const st=d.s.map(([k,note,m],j)=>{const p=P[k];const mv=j?`<li class="mv"><span></span><small>차로 약 ${fmt(m)}</small></li>`:'';let key;if(p.home)key='<span class="k home">H</span>';else{if(!seen.has(k)){seen.add(k);n++}key=`<span class="k">${n}</span>`}return `${mv}<li>${key}<div><b>${p.n}</b><small>${note}</small></div></li>`}).join('');
+ const st=d.s.map(([k,note,m,t],j)=>{const p=P[k];const mv=j?`<li class="mv"><span></span><small>차로 약 ${fmt(m)}</small></li>`:'';let key;if(p.home)key='<span class="k home">H</span>';else{if(!seen.has(k)){seen.add(k);n++}key=`<span class="k">${n}</span>`}return `${mv}<li>${key}<div><b>${t?`<span class="at">${t}</span>`:''}${p.n}</b><small>${note}</small></div></li>`}).join('');
  return `<article class="day" style="--c:${d.c}" tabindex="0" role="button" aria-expanded="false">
  <div class="dh"><span class="no">${i+1}일차</span><h2>${d.t}</h2><span class="dt">${d.dt}</span><span class="tot">이동 약 ${fmt(tot(d))}</span></div>
  <div class="area">${d.area}</div>
