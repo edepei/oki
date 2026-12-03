@@ -45,7 +45,12 @@ header p{margin:0;opacity:.92;font-size:17px}
 .area{color:var(--mute);font-size:14px;margin:4px 0 10px}
 .route{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0;padding:0;list-style:none;font-size:15px}
 .route li{display:flex;align-items:center;gap:6px}
-.route li+li::before{content:"→";color:var(--mute)}
+.route .tm{color:var(--c);font-size:13px;font-weight:700;white-space:nowrap}
+.route .tm::before,.route .tm::after{content:"→";color:var(--mute);font-weight:400;margin:0 4px}
+.tot{margin-left:auto;font-size:14px;font-weight:500;color:var(--c);white-space:nowrap}
+.stops li.mv{padding:2px 0;border-bottom:1px dashed var(--line)}
+.stops li.mv span{justify-self:center;width:0;border-left:2px dotted var(--c);height:100%;min-height:18px}
+.stops li.mv small{color:var(--c);font-weight:500;font-size:13px}
 .route .h{color:var(--mute)}
 .stops{display:none;margin:12px 0 0;padding:0;list-style:none;border-top:1px dashed var(--line)}
 .day.on .route{display:none}.day.on .stops{display:block}
@@ -77,7 +82,7 @@ svg .sea{fill:var(--seaink);stroke:none;font-style:italic;letter-spacing:.1em}
 <div class="meta">
 <span><b>기간</b>2027년 1월 11일(월) – 15일(금)</span>
 <span><b>숙소</b>BEB5 오키나와 세라가키 4연박</span>
-<span><b>이동</b>자동차</span>
+<span><b>이동</b>자동차 · 5일간 약 8시간 45분</span>
 </div>
 </div></header>
 
@@ -88,7 +93,7 @@ svg .sea{fill:var(--seaink);stroke:none;font-style:italic;letter-spacing:.1em}
 </div>
 <div>
 <div class="days" id="days"></div>
-<p class="note">지도의 선은 이동 순서와 위치 관계를 보여주는 개략도이며 실제 도로 경로와 다릅니다.</p>
+<p class="note">지도의 선은 이동 순서와 위치 관계를 보여주는 개략도이며 실제 도로 경로와 다릅니다. 이동 시간은 자동차·평상시 교통(장거리는 오키나와 자동차도 이용) 기준의 대략적인 값으로, 나하 시내 출퇴근 시간대에는 더 걸릴 수 있습니다.</p>
 </div>
 </div></section>
 
@@ -120,21 +125,22 @@ const P={
 };
 const D=[
  {c:'#ef5b3f',t:'나하에서 차탄 거쳐 온나손으로',dt:'1월 11일 (월)',area:'나하 → 중부 → 온나손',
-  s:[['oka','도착 · 차량 픽업'],['av','해 질 무렵 저녁 식사 · 산책'],['beb','체크인']],
+  s:[['oka','도착 · 차량 픽업'],['av','해 질 무렵 저녁 식사 · 산책',30],['beb','체크인',45]],
   p:'북상하는 길목에 차탄을 들러 저녁 식사와 산책 후 체크인'},
  {c:'#0a9e9c',t:'온나손 바다와 만좌모',dt:'1월 12일 (화)',area:'온나손',
-  s:[['beb','출발'],['blue','스노클링 · 보온 슈트 필수'],['beb','세탁 · 휴식'],['man','해 질 무렵 절벽 산책']],
+  s:[['beb','출발'],['blue','스노클링 · 보온 슈트 필수',20],['beb','세탁 · 휴식',20],['man','해 질 무렵 절벽 산책',5]],
   p:'1월 수온 대비 보온 슈트 필수, 해황이 나쁘면 3일차 오전으로 순연'},
  {c:'#d99400',t:'북부 수족관과 고우리대교',dt:'1월 13일 (수)',area:'북부 (모토부 · 나키진) → 온나손',
-  s:[['beb','출발'],['chura','고래상어 대수조 · 돌고래 쇼'],['kouri','에메랄드빛 바다 위 드라이브'],['beb','복귀']],
+  s:[['beb','출발'],['chura','고래상어 대수조 · 돌고래 쇼',60],['kouri','에메랄드빛 바다 위 드라이브',25],['beb','복귀',60]],
   p:'수족관 관람 후 에메랄드빛 바다 위 고우리대교 드라이브'},
  {c:'#7a4fd0',t:'나하 시장, 성, 그리고 온천',dt:'1월 14일 (목)',area:'온나손 → 나하 · 세나가지마 → 온나손',
-  s:[['beb','이른 출발'],['tomari','아침 회 · 해산물'],['shuri','류큐 왕국의 성'],['onsen','노천탕에서 활주로 뷰 · 휴식'],['kok','쇼핑 · 1층에서 사서 2층에서 조리 · 저녁'],['beb','밤 복귀']],
+  s:[['beb','이른 출발'],['tomari','아침 회 · 해산물',60],['shuri','류큐 왕국의 성',15],['onsen','노천탕에서 활주로 뷰 · 휴식',30],['kok','쇼핑 · 1층에서 사서 2층에서 조리 · 저녁',25],['beb','밤 복귀',60]],
   p:'아침 수산시장 → 슈리성 → 공항 인근 온천에서 휴식 → 국제거리 저녁 후 세라가키 복귀'},
  {c:'#d6457f',t:'체크아웃하고 귀국',dt:'1월 15일 (금)',area:'온나손 → 나하',
-  s:[['beb','체크아웃'],['oka','차량 반납 · 귀국']],
+  s:[['beb','체크아웃'],['oka','차량 반납 · 귀국',70]],
   p:'온천을 4일차로 옮겨 마지막 날은 공항까지 여유 있게 이동'}
 ];
+const fmt=m=>m<60?m+'분':Math.floor(m/60)+'시간'+(m%60?' '+m%60+'분':''),tot=d=>d.s.reduce((a,x)=>a+(x[2]||0),0);
 const X=l=>(l-127.58)*895, Y=l=>(26.92-l)*1000;
 const coast=[[26.078,127.712],[26.09,127.67],[26.125,127.655],[26.165,127.66],[26.19,127.648],[26.205,127.643],[26.222,127.668],[26.235,127.675],[26.26,127.70],[26.30,127.735],[26.33,127.75],[26.37,127.735],[26.405,127.715],[26.43,127.71],[26.44,127.745],[26.443,127.773],[26.455,127.79],[26.475,127.815],[26.49,127.835],[26.505,127.849],[26.52,127.88],[26.545,127.93],[26.575,127.965],[26.60,127.955],[26.615,127.92],[26.635,127.885],[26.66,127.87],[26.69,127.872],[26.712,127.88],[26.715,127.915],[26.70,127.955],[26.695,127.99],[26.678,128.005],[26.655,128.02],[26.63,128.035],[26.64,128.06],[26.67,128.09],[26.70,128.12],[26.74,128.16],[26.78,128.19],[26.83,128.23],[26.872,128.262],[26.86,128.29],[26.82,128.31],[26.76,128.32],[26.71,128.29],[26.66,128.24],[26.62,128.19],[26.585,128.155],[26.56,128.10],[26.535,128.05],[26.51,128.01],[26.48,127.97],[26.455,127.93],[26.43,127.87],[26.41,127.83],[26.385,127.855],[26.36,127.88],[26.335,127.96],[26.32,127.955],[26.315,127.89],[26.32,127.85],[26.29,127.82],[26.25,127.80],[26.215,127.775],[26.195,127.765],[26.185,127.80],[26.16,127.83],[26.135,127.80],[26.11,127.76],[26.085,127.73]];
 const isl=[[26.715,127.805,30,15],[26.705,128.024,8,6],[26.176,127.6405,5,4]];
@@ -143,6 +149,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let cur=-1,vb=[0,0,700,870],anim=0;
 
 function seg(a,b,k){const x1=X(a.lng),y1=Y(a.lat),x2=X(b.lng),y2=Y(b.lat),dx=x2-x1,dy=y2-y1,o=.14*k;return `M${x1} ${y1}Q${(x1+x2)/2-dy*o} ${(y1+y2)/2+dx*o} ${x2} ${y2}`}
+function mid(a,b,k){const x1=X(a.lng),y1=Y(a.lat),x2=X(b.lng),y2=Y(b.lat),dx=x2-x1,dy=y2-y1,o=.14*k,cx=(x1+x2)/2-dy*o,cy=(y1+y2)/2+dx*o;return[(x1+2*cx+x2)/4,(y1+2*cy+y2)/4]}
 function draw(){
  const w=vb[2],fs=w*.024,sw=w*.0065,r=w*.016;
  const land=coast.map(([a,b])=>`${X(b).toFixed(1)},${Y(a).toFixed(1)}`).join(' ');
@@ -163,6 +170,8 @@ function draw(){
   else h+=`<circle cx="${x}" cy="${y}" r="${r*.5}" fill="var(--ink)" stroke="var(--land)" stroke-width="${w*.003}"/>`;
   if(cur<0&&p.naha)return;
   const s=w/700,[dx,dy,an]=p.lab;h+=`<text x="${x+dx*s*1.4}" y="${y+dy*s*1.2}" font-size="${fs}" text-anchor="${an}" fill="var(--ink)" stroke-width="${w*.008}" font-weight="500">${p.n}</text>`});
+ if(cur>=0){const d=D[cur];for(let j=1;j<d.s.length;j++){const[mx,my]=mid(P[d.s[j-1][0]],P[d.s[j][0]],j%2?1:-1),t=fmt(d.s[j][2]),tw=fs*.62*(t.length+1.2),th=fs*1.35;
+  h+=`<g><rect x="${mx-tw/2}" y="${my-th/2}" width="${tw}" height="${th}" rx="${th/2}" fill="var(--bg)" stroke="${d.c}" stroke-width="${w*.003}"/><text x="${mx}" y="${my+fs*.3}" font-size="${fs*.8}" text-anchor="middle" fill="${d.c}" stroke="none" font-weight="700">${t}</text></g>`}}
  if(cur<0)h+=`<text x="${X(127.735)}" y="${Y(26.205)}" font-size="${fs}" fill="var(--ink)" stroke-width="${w*.008}" font-weight="500">나하 시내</text>`;
  map.innerHTML=h;map.setAttribute('viewBox',vb.map(v=>v.toFixed(1)).join(' '));
 }
@@ -182,11 +191,11 @@ function go(i){
 }
 tabs.innerHTML=`<button class="pill" type="button">전체</button>`+D.map((d,i)=>`<button class="pill" type="button">${i+1}일차</button>`).join('');
 days.innerHTML=D.map((d,i)=>{let n=0;const seen=new Set();
- const st=d.s.map(([k,note])=>{const p=P[k];let key;if(p.home)key='<span class="k home">H</span>';else{if(!seen.has(k)){seen.add(k);n++}key=`<span class="k">${n}</span>`}return `<li>${key}<div><b>${p.n}</b><small>${note}</small></div></li>`}).join('');
+ const st=d.s.map(([k,note,m],j)=>{const p=P[k];const mv=j?`<li class="mv"><span></span><small>차로 약 ${fmt(m)}</small></li>`:'';let key;if(p.home)key='<span class="k home">H</span>';else{if(!seen.has(k)){seen.add(k);n++}key=`<span class="k">${n}</span>`}return `${mv}<li>${key}<div><b>${p.n}</b><small>${note}</small></div></li>`}).join('');
  return `<article class="day" style="--c:${d.c}" tabindex="0" role="button" aria-expanded="false">
- <div class="dh"><span class="no">${i+1}일차</span><h2>${d.t}</h2><span class="dt">${d.dt}</span></div>
+ <div class="dh"><span class="no">${i+1}일차</span><h2>${d.t}</h2><span class="dt">${d.dt}</span><span class="tot">이동 약 ${fmt(tot(d))}</span></div>
  <div class="area">${d.area}</div>
- <ul class="route">${d.s.map(([k])=>`<li class="${P[k].home?'h':''}">${P[k].n}</li>`).join('')}</ul>
+ <ul class="route">${d.s.map(([k,,m],j)=>(j?`<li class="tm">${fmt(m)}</li>`:'')+`<li class="${P[k].home?'h':''}">${P[k].n}</li>`).join('')}</ul>
  <ul class="stops">${st}</ul>
  <p class="point"><strong>포인트</strong>${d.p}</p></article>`}).join('');
 tabs.querySelectorAll('button').forEach((b,j)=>b.addEventListener('click',()=>go(j-1)));
