@@ -64,6 +64,7 @@ header p{margin:0;opacity:.92;font-size:17px}
 .meals .mw{font-size:13px;font-weight:700;color:var(--mute);padding-top:2px;white-space:nowrap}
 .meals b{font-weight:500}.gm{color:inherit;text-decoration:none;display:inline-flex;align-items:baseline;gap:6px;min-height:28px}.gm:hover b{text-decoration:underline}.gm:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}.ar{font-size:12px;color:var(--c);white-space:nowrap}.pr{display:inline-block;font-size:13px;font-weight:700;color:var(--c);border:1px solid var(--c);border-radius:999px;padding:0 8px;margin-left:4px;white-space:nowrap}.meals small{display:block;color:var(--mute);font-size:14px}
 .day:not(.on) .meals small{display:none}
+.alt{margin:6px 0 2px;padding:6px 0 0 10px;border-left:2px dotted var(--c);display:grid;gap:4px}.alt b{font-weight:400}.altl{font-size:12px;font-weight:700;color:var(--mute)}.day:not(.on) .alt{display:none}
 .point strong{color:var(--accent);font-weight:700;margin-right:6px}
 .checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin:0;padding:0;list-style:none}
 .checks li{border-top:2px solid var(--ink);padding-top:10px}
@@ -88,7 +89,7 @@ svg .sea{fill:var(--seaink);stroke:none;font-style:italic;letter-spacing:.1em}
 <span><b>기간</b>2027년 1월 11일(월) – 15일(금)</span>
 <span style="white-space:normal"><b>항공</b>진에어 · 가는 편 LJ0705 부산 08:05 → 오키나와 10:05 · 오는 편 LJ0706 오키나와 11:05 → 부산 13:05</span>
 <span><b>숙소</b>BEB5 오키나와 세라가키 4연박</span>
-<span><b>이동</b>자동차 · 5일간 약 8시간 50분</span>
+<span><b>이동</b>자동차 · 5일간 약 9시간 30분</span>
 </div>
 </div></header>
 
@@ -99,7 +100,7 @@ svg .sea{fill:var(--seaink);stroke:none;font-style:italic;letter-spacing:.1em}
 </div>
 <div>
 <div class="days" id="days"></div>
-<p class="note">가격대(1인 기준): ¥ 약 1,000엔 안팎 · ¥¥ 약 1,000~3,000엔. 구글 지도 가격대 정보 기준이며, 토마리 이유마치는 고르는 메뉴에 따라 달라지는 추정치예요.</p>
+<p class="note">가격대(1인 기준): ¥ 약 1,000엔 안팎 · ¥¥ 약 1,000~3,000엔 · ¥¥¥ 3,000엔 이상. 구글 지도 가격대 정보 기준이며, 토마리 이유마치는 고르는 메뉴에 따라 달라지는 추정치예요.</p>
 <p class="note">지도의 선은 이동 순서와 위치 관계를 보여주는 개략도이며 실제 도로 경로와 다릅니다. 식당 영업시간은 구글 지도 기준이며 바뀔 수 있으니 방문 전 확인하세요. 이동 시간은 자동차·평상시 교통(장거리는 오키나와 자동차도 이용) 기준의 대략적인 값으로, 나하 시내 출퇴근 시간대에는 더 걸릴 수 있습니다.</p>
 </div>
 </div></section>
@@ -112,7 +113,8 @@ svg .sea{fill:var(--seaink);stroke:none;font-style:italic;letter-spacing:.1em}
 <li><b>스노클링 준비물</b><span>수영복이나 래쉬가드 미리 착용, 미끄럽지 않은 슬리퍼, 수건(현장 500엔), 멀미약, 승선비 1인 1,000엔 카드 결제</span></li>
 <li><b>스노클링 취소 규정</b><span>7일 전까지 전액 환불, 6~3일 전 50%, 2일 전부터 불가 · 기상 취소는 100% 환불</span></li>
 <li><b>온천 입장 조건</b><span>류진노유는 문신이 있으면 입장 불가</span></li>
-<li><b>4일차 일찍 마무리</b><span>나하 왕복으로 운전이 가장 긴 날, 19시 30분까지 세나가지마 출발</span></li>
+<li><b>식당 예약</b><span>야키니쿠 부치(4일차): 인스타그램 예약 필수 · 류코카(3일차): 일큐 레스토랑 또는 전화 0980-51-1011, 전날부터 취소 수수료 50% · 당일·노쇼 100%</span></li>
+<li><b>4일차 일찍 마무리</b><span>나하 왕복으로 운전이 가장 긴 날, 19시 30분까지 쿠모지 출발</span></li>
 <li><b>5일차 6시 45분 출발</b><span>렌터카 반납과 셔틀에 30~40분, 국제선이라 9시까지 공항 도착</span></li>
 <li><b>슈리성</b><span>2019년 화재 이후 복원 중이라 관람 범위를 미리 확인</span></li>
 </ul>
@@ -131,6 +133,7 @@ const P={
  tomari:{n:'토마리 이유마치',lat:26.2301,lng:127.6803,naha:1,lab:[-9,-4,'end']},
  shuri:{n:'슈리성',lat:26.2170,lng:127.7195,naha:1,lab:[10,4,'start']},
  onsen:{n:'류진노유 온천',lat:26.1762,lng:127.6415,naha:1,lab:[-9,6,'end']},
+ ori:{n:'오리엔탈 호텔 (류코카)',lat:26.5302,lng:127.9339,lab:[10,5,'start']},
  manga:{n:'만화창고 나하점',lat:26.1921,lng:127.6599,naha:1,lab:[10,6,'start']},
  kok:{n:'국제거리 · 마키시 시장',lat:26.2149,lng:127.6865,naha:1,lab:[6,16,'start']}
 };
@@ -138,19 +141,19 @@ const D=[
  {c:'#ef5b3f',t:'슈리성 들러 차탄, 온나손으로',dt:'1월 11일 (월)',area:'나하 → 중부 → 온나손',
   s:[['oka','진에어 LJ0705 부산 출발 · 입국 심사 후 렌터카 픽업','','10:05 도착'],['shuri','슈리 호리카와에서 점심 → 슈리성 관람 (도보 거리)',25,'12:30'],['av','해 질 무렵 저녁 식사 · 산책 (일몰 18시 전후)',35,'16:30'],['beb','체크인',45,'19:30']],
   p:'렌터카 픽업 후 비는 오후를 활용해 슈리성 → 차탄 일몰과 저녁 → 체크인',
-  m:[['점심','슈리 호리카와','Shuri Horikawa|ChIJe1NRUPxr5TQR7ZVFQcqq7zE','¥','오키나와 소바 · 월 11:00–15:30 영업 · 현금 · 식권 자판기 · 웨이팅 잦음, 슈리성 주차장에 세우고 걸어가기'],['저녁','프랭키 태번','FRANKEY TAVERN Chatan|ChIJmVXA1G0T5TQRlQ5QkiadDCw','¥','아메리칸 빌리지 안 스테이크 · 11:00–23:00'],['저녁','더 포스트 차탄','THE POST CHATAN|ChIJG55Z4wYT5TQResm2znS5m6k','¥¥','일식 이자카야 · 월 17:00–24:00']]},
+  m:[["점심", "슈리 호리카와", "Shuri Horikawa|ChIJe1NRUPxr5TQR7ZVFQcqq7zE", "¥", "오키나와 소바 · 월 11:00–15:30 영업 · 현금 · 식권 자판기 · 웨이팅 잦음, 슈리성 주차장에 세우고 걸어가기", [["슈리소바", "Shuri Soba Naha|ChIJQQeQcf9r5TQRfq4D25cCKXI", "¥", "슈리성 근처 노포 · 월 11:00–14:00 · 현금 · 줄이 김"], ["우카지 소바", "Ukaji Soba Shuri Castle|ChIJceiky9Jr5TQRRLTyDjZRAss", "¥", "슈리성 도보권 · 월 11:00–18:00 · 현금 · 주차 4대"]]], ["저녁", "프랭키 태번", "FRANKEY TAVERN Chatan|ChIJmVXA1G0T5TQRlQ5QkiadDCw", "¥", "아메리칸 빌리지 안 스테이크 · 11:00–23:00", [["더 포스트 차탄", "THE POST CHATAN|ChIJG55Z4wYT5TQResm2znS5m6k", "¥¥", "일식 이자카야 · 월 17:00–24:00"], ["어스 빌리지 이자카야", "EARTH VILLAGE IZAKAYA Chatan|ChIJrfmme9IT5TQRyFzM89dyet0", "¥", "오키나와 이자카야 · 17:30–03:00"]]]]},
  {c:'#0a9e9c',t:'온나손 바다와 만좌모',dt:'1월 12일 (화)',area:'온나손',
   s:[['beb','출발','','09:00'],['blue','루리 오키나와 보트 스노클링 (약 2시간) · 웻슈트 · 고프로 촬영 포함 · 승선비 1,000엔 별도',20,'09:30 집합'],['beb','점심 · 세탁 · 휴식',20,'12:30'],['man','해 질 무렵 절벽 산책 (일몰 18시 전후)',5,'17:00']],
   p:'날씨로 동굴 진입이 막히면 인근 포인트로 변경 진행(환불 대상 아님). 투어 자체가 취소되면 100% 환불 → 3일차 오전 재예약 검토',
-  m:[['점심','레몬 식당','Lemon Shokudo Onna|ChIJTZ3fWv4R5TQR-f_1tbcOVxs','¥','푸른동굴 바로 근처 · 오키나와 소바 & BBQ · 화 11:00–16:00'],['점심','CHOPPiN','CHOPPiN Onna|ChIJ87BBv5Qb5TQRlaleOwKfqVs','¥¥','가정식 다이닝 카페 · 화 11:30–16:00'],['저녁','선셋타','SUNSETTA Onna|ChIJbXfSG7kD5TQRErm8r_BdKO0','¥¥','숙소에서 걸어갈 거리 · 남국 이자카야 · 화 17:00–23:00 (수 휴무)']]},
+  m:[["점심", "모어블루", "More Blue Onna|ChIJc-S4e7Ib5TQRAeEnC_d2G_E", "¥¥", "푸른동굴에서 숙소 가는 길 · 파란 그릇의 오키나와 소바(1인 1,500엔 안팎) · 와규 요리 · 11:00–22:00 (수 휴무) · 주차장 좁음", [["레몬 식당", "Lemon Shokudo Onna|ChIJTZ3fWv4R5TQR-f_1tbcOVxs", "¥", "푸른동굴 바로 옆 · 소바 & BBQ · 화 11:00–16:00"], ["CHOPPiN", "CHOPPiN Onna|ChIJ87BBv5Qb5TQRlaleOwKfqVs", "¥¥", "가정식 다이닝 카페 · 화 11:30–16:00"]]], ["저녁", "선셋타", "SUNSETTA Onna|ChIJbXfSG7kD5TQRErm8r_BdKO0", "¥¥", "숙소에서 걸어갈 거리 · 남국 이자카야 · 화 17:00–23:00 (수 휴무)", [["우오타무", "Uotamu Onna|ChIJvyFn15UD5TQRxARHvyLbkZ4", "¥¥", "숙소 도보권 · 해산물 이자카야 · 11:00–22:00"], ["THE BURG", "THE BURG Agu Pork Hamburg Steak Onna|ChIJ933JBQAB5TQROWKrBtAnraQ", "¥¥", "아구 돼지 함박스테이크 · 차로 10분 · 17:00–22:00"]]]]},
  {c:'#d99400',t:'북부 수족관과 고우리섬',dt:'1월 13일 (수)',area:'북부 (모토부 · 나키진) → 온나손',
-  s:[['beb','출발','','08:00'],['chura','고래상어 대수조 · 돌고래 쇼',60,'09:00'],['kouri','고우리 쉬림프에서 점심 → 고우리 비치에서 다리 풍경 · 하트록(티누 비치) · 섬 한 바퀴',25,'13:00'],['beb','복귀 · 휴식',60,'16:00']],
-  p:'수족관 관람 후 고우리대교를 건너 고우리섬까지. 해가 있을 때 건너야 바다색이 예뻐요',
-  m:[['점심','고우리 쉬림프','Kouri Shrimp|ChIJcep34MxZ5DQR5VjNV0a8HWg','¥','고우리섬 새우 요리 · 11:00–16:00 · 키오스크 주문 (기시모토 식당은 수요일 휴무)'],['저녁','우오타무','Uotamu Onna|ChIJvyFn15UD5TQRxARHvyLbkZ4','¥¥','숙소에서 걸어갈 거리 · 온나손 해산물 이자카야 · 11:00–22:00'],['저녁','THE BURG','THE BURG Agu Pork Hamburg Steak Onna|ChIJ933JBQAB5TQROWKrBtAnraQ','¥¥','아구 돼지 함박스테이크 · 차로 10분 · 17:00–22:00']]},
+  s:[['beb','출발','','08:00'],['chura','고래상어 대수조 · 돌고래 쇼',60,'09:00'],['kouri','고우리 쉬림프에서 점심 → 고우리 비치에서 다리 풍경 · 하트록(티누 비치) · 섬 한 바퀴',25,'13:00'],['beb','복귀 · 휴식',60,'16:00'],['ori','류코카 아구 돼지 샤브샤브 저녁 (예약 권장)',15,'18:00'],['beb','복귀',15,'20:00']],
+  p:'수족관 관람 후 고우리대교를 건너 고우리섬까지. 숙소에서 쉬었다가 저녁은 오리엔탈 호텔 류코카에서 샤브샤브',
+  m:[["점심", "고우리 쉬림프", "Kouri Shrimp|ChIJcep34MxZ5DQR5VjNV0a8HWg", "¥", "고우리섬 새우 요리 · 11:00–16:00 · 키오스크 주문 (기시모토 식당은 수요일 휴무)", [["오키나와 식당 소라하시", "Okinawa Shokudo Sorahashi Kouri|ChIJ82ha5jxZ5DQRFBtT-nFRFRU", "¥", "고우리섬 · 국수 · 우미부도 · 10:00–17:00 · 키오스크 주문"], ["시라사 식당", "Shirasa Shokudo Kouri|ChIJdXZQPjJY5DQRsMC9tcSfBog", "¥¥", "고우리섬 · 성게 · 라후테 등 오키나와 정식 · 10:00–17:00 (목 휴무)"]]], ["저녁", "류코카 (琉紅華)", "ORIENTAL HOTEL OKINAWA RESORT & SPA|ChIJ69P9oGUB5TQRDFVUKLyOeHU", "¥¥¥", "오리엔탈 호텔 오키나와 리조트 & 스파 안 오키나와 요리 · 샤브샤브 · 숙소에서 차로 15분 · 18:00–22:00 (LO 21:30) · 정기 휴무 없음 · 1인 5,000엔대", [["가나하 목장", "AguSyabuSyabu Ganaha Bokujo|ChIJKW2sg9ob5TQRoECx4GwJSGA", "¥¥¥", "아구 돼지 샤브샤브 · 무한리필 있음 · 숙소 남쪽 15분 · 17:00–22:00 연중무휴 · TableCheck 예약 · 주차 미리 확인"], ["오션 부 온나 만자점", "Ocean Boo Onna Manza|ChIJpULaKVAF5TQRkuKiwV8YLds", "¥¥", "아구 돼지 샤브샤브 · 숙소에서 10분 · 17:00–22:00"]]]]},
  {c:'#7a4fd0',t:'나하 시장과 쇼핑, 노을 온천',dt:'1월 14일 (목)',area:'온나손 → 나하 · 세나가지마 → 온나손',
-  s:[['beb','출발','','09:00'],['tomari','해산물 브런치 (회 · 초밥)',60,'10:00'],['kok','쇼핑 · 마키시 시장은 구경과 간식 위주',10,'11:30'],['manga','중고 피규어 · 만화 · 게임 · 의류 대형 매장 · 09:00–24:00 · 둘러보기 1~2시간',15,'13:45'],['onsen','노천탕에서 해 질 녘 활주로 뷰 → 바로 옆 우미카지 테라스에서 저녁',10,'15:30'],['beb','도착 · 짐 미리 정리',70,'20:45']],
-  p:'해산물은 아침 토마리에서 한 번만, 국제거리에서 온천 가는 길에 만화창고, 저녁은 온천 옆 우미카지 테라스에서 노을과 함께. 다음 날 새벽 출발이라 19시 30분까지 출발',
-  m:[['브런치','토마리 이유마치','Tomari Iyumachi Fish Market|ChIJVVUV2ipq5TQRokk51vsSwDc','¥¥','회 · 초밥 · 07:00–18:00'],['저녁','우미카지 테라스','Senagajima Umikaji Terrace|','¥~¥¥','타코라이스(See The Sea) · 교자와 가츠동(Capricious Shokudo) · 피자(Carino) · 대부분 21:00까지']]},
+  s:[['beb','출발','','09:00'],['tomari','해산물 브런치 (회 · 초밥)',60,'10:00'],['kok','쇼핑 · 마키시 시장은 구경과 간식 위주',10,'11:30'],['manga','중고 피규어 · 만화 · 게임 · 의류 대형 매장 · 09:00–24:00 · 둘러보기 1~2시간',15,'13:45'],['onsen','노천탕에서 해 질 녘 활주로 뷰 · 휴식',10,'15:30'],['kok','야키니쿠 부치 쿠모지점에서 저녁 (예약 필수)',20,'18:00','야키니쿠 부치 쿠모지점'],['beb','도착 · 짐 미리 정리',60,'20:30']],
+  p:'해산물은 아침 토마리에서 한 번만, 국제거리에서 온천 가는 길에 만화창고, 온천에서 노을을 보고 저녁은 쿠모지에서 야키니쿠. 다음 날 새벽 출발이라 19시 30분까지 출발',
+  m:[["브런치", "토마리 이유마치", "Tomari Iyumachi Fish Market|ChIJVVUV2ipq5TQRokk51vsSwDc", "¥¥", "회 · 초밥 · 07:00–18:00", [["마키시 공설시장", "Makishi Public Market|ChIJy1Zdsr9p5TQR2ET-2o69ZKg", "¥¥", "1층에서 사서 2층에서 조리 · 08:00–22:00"], ["지로보 (次郎坊)", "Ji Rou Bou Makishi|ChIJea5Il3Bp5TQR4GbHupURYzM", "¥", "마키시 시장 2층 · 생선 정식 · 타코라이스 · 09:30–16:00 · 현금"]]], ["저녁", "야키니쿠 부치 쿠모지점", "Buchi Kumojiten|ChIJzcnA2ndp5TQRRkXi5c02uKk", "¥¥¥", "와규 숯불 야키니쿠 · 국제거리 근처 · 17:00–22:00 (수 휴무) · 1인 5,000엔 안팎 · 줄이 길어 예약 필수(인스타그램)", [["부치 쿠모지 2호점", "Charcoal-Grilled Yakiniku Buchi Kumoji Branch No. 2|ChIJsffg7I1p5TQRRM9X3jGYWxg", "¥¥¥", "본점 근처 · 와규 · 17:00–22:00 (수 휴무) · 예약 권장"], ["푸루신 쿠모지점", "にんにく焼肉 プルシン那覇店|ChIJdTyUwvhp5TQR_WV2USACOlU", "¥¥~¥¥¥", "마늘 야키니쿠 · 1인 약 4,500엔 · 17:00–23:00 · 셀프 무한리필 음료"]]]]},
  {c:'#d6457f',t:'이른 체크아웃하고 귀국',dt:'1월 15일 (금)',area:'온나손 → 나하',
   s:[['beb','체크아웃 · 출발','','06:45'],['oka','08:00 렌터카 반납 → 셔틀 → 09:00 공항 도착 · 진에어 LJ0706 11:05 출발 (부산 13:05 도착)',70,'08:00']],
   p:'국제선 11시 5분 출국 → 6시 45분 출발. 나하 방향 출근길 정체를 감안해 짐은 전날 밤에 정리'}
@@ -207,13 +210,13 @@ function go(i){
 }
 tabs.innerHTML=`<button class="pill" type="button">전체</button>`+D.map((d,i)=>`<button class="pill" type="button">${i+1}일차</button>`).join('');
 days.innerHTML=D.map((d,i)=>{let n=0;const seen=new Set();
- const st=d.s.map(([k,note,m,t],j)=>{const p=P[k];const mv=j?`<li class="mv"><span></span><small>차로 약 ${fmt(m)}</small></li>`:'';let key;if(p.home)key='<span class="k home">H</span>';else{if(!seen.has(k)){seen.add(k);n++}key=`<span class="k">${n}</span>`}return `${mv}<li>${key}<div><b>${t?`<span class="at">${t}</span>`:''}${p.n}</b><small>${note}</small></div></li>`}).join('');
+ const st=d.s.map(([k,note,m,t,nm],j)=>{const p=P[k];const mv=j?`<li class="mv"><span></span><small>차로 약 ${fmt(m)}</small></li>`:'';let key;if(p.home)key='<span class="k home">H</span>';else{if(!seen.has(k)){seen.add(k);n++}key=`<span class="k">${n}</span>`}return `${mv}<li>${key}<div><b>${t?`<span class="at">${t}</span>`:''}${nm||p.n}</b><small>${note}</small></div></li>`}).join('');
  return `<article class="day" style="--c:${d.c}" tabindex="0" role="button" aria-expanded="false">
  <div class="dh"><span class="no">${i+1}일차</span><h2>${d.t}</h2><span class="dt">${d.dt}</span><span class="tot">이동 약 ${fmt(tot(d))}</span></div>
  <div class="area">${d.area}</div>
- <ul class="route">${d.s.map(([k,,m],j)=>(j?`<li class="tm">${fmt(m)}</li>`:'')+`<li class="${P[k].home?'h':''}">${P[k].n}</li>`).join('')}</ul>
+ <ul class="route">${d.s.map(([k,,m,,nm],j)=>(j?`<li class="tm">${fmt(m)}</li>`:'')+`<li class="${P[k].home?'h':''}">${nm||P[k].n}</li>`).join('')}</ul>
  <ul class="stops">${st}</ul>
- <p class="point"><strong>포인트</strong>${d.p}</p>${d.m?`<ul class="meals">${d.m.map(([w,n,g,pr,x])=>`<li><span class="mw">${w}</span><div><a class="gm" href="${gm(g)}" target="_blank" rel="noopener"><b>${n}</b> <span class="ar">지도 ↗</span></a> <span class="pr">${pr}</span><small>${x}</small></div></li>`).join('')}</ul>`:''}</article>`}).join('');
+ <p class="point"><strong>포인트</strong>${d.p}</p>${d.m?`<ul class="meals">${d.m.map(([w,n,g,pr,x,alt])=>`<li><span class="mw">${w}</span><div><a class="gm" href="${gm(g)}" target="_blank" rel="noopener"><b>${n}</b> <span class="ar">지도 ↗</span></a> <span class="pr">${pr}</span><small>${x}</small>${alt?`<div class="alt"><span class="altl">못 가면</span>${alt.map(([an,ag,ap,ax])=>`<div><a class="gm" href="${gm(ag)}" target="_blank" rel="noopener"><b>${an}</b> <span class="ar">지도 ↗</span></a> <span class="pr">${ap}</span><small>${ax}</small></div>`).join('')}</div>`:''}</div></li>`).join('')}</ul>`:''}</article>`}).join('');
 tabs.querySelectorAll('button').forEach((b,j)=>b.addEventListener('click',()=>go(j-1)));
 days.querySelectorAll('.day').forEach((c,j)=>{const f=()=>go(cur===j?-1:j);c.addEventListener('click',f);c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}})});
 days.querySelectorAll('.gm').forEach(l=>{l.addEventListener('click',e=>e.stopPropagation());l.addEventListener('keydown',e=>e.stopPropagation())});
